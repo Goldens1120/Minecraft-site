@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Minecraft чат</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<canvas id="snow"></canvas>
+<header>
+  <a class="logo" href="#home">❄ <span id="siteName">GLITCH CRAFT</span></a>
+  <button id="burger" aria-label="Меню"><i></i><i></i><i></i></button>
+  <nav id="menu">
+    <a href="#home">Главная</a><a href="#chat">Чат</a><a href="#shop">Привилегии</a>
+    <a href="#players">Игроки</a><a href="#profile" id="profileLink">Войти</a>
+    <a href="#admin" id="adminLink" hidden>Панель создателя</a>
+  </nav>
+</header>
+
+<main>
+  <section id="home">
+    <div class="hero frame-ice panel">
+      <h1 id="heroName">GLITCH CRAFT</h1>
+      <p>Общайся с игроками, получай привилегии и выделяйся своим цветом.</p>
+      <button class="btn" id="copyIp">IP: <b id="ip"></b> 📋</button>
+    </div>
+    <div class="grid">
+      <a class="panel card frame-neon" href="#chat"><h3>💬 Чат игроков</h3><p>Живое общение в реальном времени.</p></a>
+      <a class="panel card frame-gold" href="#shop"><h3>👑 Привилегии</h3><p>Значки, цвета и особые рамки.</p></a>
+      <a class="panel card frame-emerald" href="#profile"><h3>🎨 Цвет ника</h3><p>Выбери любой цвет в профиле.</p></a>
+    </div>
+  </section>
+
+  <section id="chat">
+    <div class="panel frame-neon">
+      <h2>Чат игроков</h2>
+      <div id="messages"></div>
+      <form id="sendForm"><input name="text" maxlength="300" placeholder="Написать сообщение..." autocomplete="off" required><button class="btn">➤</button></form>
+    </div>
+  </section>
+
+  <section id="shop"><h2>Привилегии</h2><div class="grid" id="privList"></div></section>
+
+  <section id="players">
+    <h2>Игроки</h2>
+    <input id="search" placeholder="Поиск по нику">
+    <div class="grid" id="userList"></div>
+  </section>
+
+  <section id="profile">
+    <form id="authForm" class="panel frame-ice narrow">
+      <h2>Вход</h2>
+      <input name="nick" placeholder="Ник" maxlength="16" required autocomplete="username">
+      <input name="password" type="password" placeholder="Пароль (от 6 символов)" required autocomplete="current-password">
+      <button class="btn" value="login">Войти</button>
+      <button class="btn ghost" value="register">Регистрация</button>
+    </form>
+    <div id="account" class="narrow" hidden>
+      <div class="panel" id="myCard"></div>
+      <div class="panel frame-neon">
+        <h3>Цвет ника</h3>
+        <div id="swatches"></div>
+        <label class="row">Свой цвет <input type="color" id="color"></label>
+      </div>
+      <form id="passForm" class="panel">
+        <h3>Сменить пароль</h3>
+        <input name="old" type="password" placeholder="Старый пароль" required>
+        <input name="password" type="password" placeholder="Новый пароль" required>
+        <button class="btn">Сменить</button>
+      </form>
+      <button class="btn ghost" id="logout">Выйти</button>
+    </div>
+  </section>
+
+  <section id="admin">
+    <form id="privForm" class="panel frame-gold narrow">
+      <h2 id="privTitle">Новая привилегия</h2>
+      <input type="hidden" name="id">
+      <input name="name" placeholder="Название (VIP, MVP...)" maxlength="20" required>
+      <input name="icon" placeholder="Значок (эмодзи)" maxlength="4">
+      <input name="price" placeholder="Цена (например 500 ₸)" maxlength="20">
+      <textarea name="description" placeholder="Что даёт" maxlength="200"></textarea>
+      <label class="row">Цвет <input type="color" name="color" value="#fbbf24"></label>
+      <label class="row">Рамка <select name="frame">
+        <option value="none">Без рамки</option><option value="gold">Золотая</option><option value="neon">Неоновая</option>
+        <option value="ice">Ледяная</option><option value="fire">Огненная</option><option value="rainbow">Радужная</option>
+        <option value="emerald">Изумрудная</option></select></label>
+      <label class="row"><input type="checkbox" name="can_delete"> Может удалять сообщения</label>
+      <label class="row"><input type="checkbox" name="can_mute"> Может выдавать мут</label>
+      <button class="btn">Сохранить</button>
+      <button type="reset" class="btn ghost">Очистить</button>
+    </form>
+    <div class="grid" id="adminPrivs"></div>
+    <p class="hint">Выдать привилегию игроку: раздел «Игроки».</p>
+    <form id="settingsForm" class="panel narrow">
+      <h3>Настройки сайта</h3>
+      <input name="name" placeholder="Название сервера" maxlength="30" required>
+      <input name="ip" placeholder="IP сервера" maxlength="60" required>
+      <button class="btn">Сохранить</button>
+    </form>
+  </section>
+</main>
+<div id="toast"></div>
+<script src="/app.js"></script>
+</body>
+</html>
