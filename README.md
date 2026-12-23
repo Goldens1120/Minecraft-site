@@ -17,6 +17,18 @@
 
 Привилегии действуют на сайте. В самой игре они не выдаются.
 
-## Хостинг
-GitHub Pages не подойдёт: чату нужен сервер. Нужен хостинг с Python и постоянным диском (VPS и т.п.),
-иначе база `site.db` будет стираться. Порт задаётся переменной `PORT`. Для интернета используй HTTPS.
+## Общий сайт: бесплатно на PythonAnywhere
+1. Зарегистрируйся на pythonanywhere.com (план Beginner).
+2. Consoles → Bash: `git clone https://github.com/Goldens1120/Minecraft-site.git`
+3. Web → Add a new web app → Manual configuration → любой Python 3.
+4. Открой WSGI configuration file, удали всё и вставь (USERNAME замени на свой логин):
+
+        import sys
+        sys.path.insert(0, "/home/USERNAME/Minecraft-site")
+        from wsgi import application
+
+5. Reload. Сайт: https://USERNAME.pythonanywhere.com
+6. Пароль glitch: вкладка Files → Minecraft-site/owner_password.txt
+
+Бесплатный сайт раз в месяц нужно продлевать кнопкой на вкладке Web, иначе он отключится.
+GitHub Pages не подойдёт: чату нужен сервер.
